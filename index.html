@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>از مجتبی به تینا</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #f7f4ef;
+    --dark: #111;
+    --pink: #f2a7c3;
+    --blue: #a8cfe0;
+    --green: #a8d5b5;
+  }
+
+  html, body {
+    width: 100%; min-height: 100vh;
+    background: var(--bg);
+    font-family: 'Vazirmatn', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── INTRO SCREEN ── */
+  #intro {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1.2rem;
+    transition: opacity 0.8s ease, visibility 0.8s;
+  }
+  #intro.hidden { opacity: 0; visibility: hidden; }
+
+  .intro-from {
+    font-size: clamp(0.65rem, 2vw, 0.8rem);
+    font-weight: 300;
+    letter-spacing: 0.45em;
+    color: #999;
+    text-transform: uppercase;
+  }
+  .intro-from span { color: var(--dark); }
+
+  .intro-stars {
+    display: flex;
+    gap: 0.8rem;
+    font-size: 1.4rem;
+  }
+
+  .intro-tap {
+    margin-top: 2rem;
+    font-size: 0.72rem;
+    font-weight: 100;
+    letter-spacing: 0.35em;
+    color: #bbb;
+    animation: blink 2s ease-in-out infinite;
+    cursor: pointer;
+  }
+  @keyframes blink {
+    0%,100%{opacity:1} 50%{opacity:0.3}
+  }
+
+  /* ── MAIN CONTENT ── */
+  #main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(2rem,7vw,5rem) clamp(1.5rem,5vw,3rem);
+    opacity: 0;
+    transition: opacity 1s ease 0.3s;
+    position: relative;
+  }
+  #main.visible { opacity: 1; }
+
+  /* Corner tag */
+  .corner-tag {
+    position: fixed;
+    top: clamp(1.2rem,3vw,2rem);
+    right: clamp(1.2rem,3vw,2rem);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 100;
+    letter-spacing: 0.3em;
+    color: #999;
+    text-transform: lowercase;
+    transform: translateY(-20px);
+    opacity: 0;
+    transition: all 0.6s ease 1s;
+  }
+  #main.visible ~ .corner-tag,
+  .corner-tag.show { opacity: 1; transform: translateY(0); }
+
+  /* ── TYPOGRAPHY BLOCK ── */
+  .block {
+    width: 100%;
+    max-width: 820px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .row {
+    display: flex;
+    align-items: baseline;
+    gap: clamp(0.4rem,2vw,1.2rem);
+    overflow: hidden;
+  }
+
+  .w {
+    font-size: clamp(3.5rem,14vw,10rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    display: block;
+    transform: translateY(110%);
+    opacity: 0;
+    animation: slideUp 0.75s cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+  .w.outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--dark);
+  }
+  .w.solid { color: var(--dark); }
+
+  .sm {
+    font-size: clamp(1.6rem,6vw,4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    transform: translateY(110%);
+    opacity: 0;
+    animation: slideUp 0.75s cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+  .sm.outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--dark);
+  }
+  .sm.solid { color: var(--dark); }
+
+  /* stagger */
+  .d1{animation-delay:.1s} .d2{animation-delay:.25s} .d3{animation-delay:.4s}
+  .d4{animation-delay:.55s} .d5{animation-delay:.7s} .d6{animation-delay:.85s}
+  .d7{animation-delay:1s}   .d8{animation-delay:1.15s}
+
+  @keyframes slideUp {
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* Divider with stars */
+  .star-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: clamp(1rem,3vw,2rem) 0;
+    opacity: 0;
+    animation: fadeIn 0.6s ease forwards 1.3s;
+  }
+  .star-row .line-h {
+    flex: 1;
+    height: 1px;
+    background: #ddd;
+  }
+  .star-row span { font-size: 0.9rem; }
+
+  /* Punct */
+  .punct {
+    font-size: clamp(3.5rem,14vw,10rem);
+    font-weight: 100;
+    color: var(--dark);
+    line-height: 0.95;
+    transform: translateY(110%);
+    opacity: 0;
+    animation: slideUp 0.75s cubic-bezier(0.16,1,0.3,1) forwards;
+    letter-spacing: -0.02em;
+  }
+
+  /* Scrolling ticker at bottom */
+  .ticker-wrap {
+    position: fixed;
+    bottom: 0;
+    left: 0; right: 0;
+    height: clamp(2rem,4vw,2.8rem);
+    overflow: hidden;
+    border-top: 1px solid #e8e4de;
+    background: var(--bg);
+    opacity: 0;
+    animation: fadeIn 0.6s ease forwards 1.8s;
+    z-index: 10;
+  }
+  .ticker {
+    display: flex;
+    white-space: nowrap;
+    animation: ticker 18s linear infinite;
+    height: 100%;
+    align-items: center;
+  }
+  .ticker span {
+    font-size: clamp(0.55rem,1.5vw,0.7rem);
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    color: #bbb;
+    padding: 0 2rem;
+    text-transform: uppercase;
+  }
+  .ticker span.star { font-size: 0.75rem; padding: 0 0.5rem; }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  @media(max-width:480px){
+    .w.outline { -webkit-text-stroke: 1.5px var(--dark); }
+    .sm.outline { -webkit-text-stroke: 1px var(--dark); }
+  }
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="intro-from">_ از &nbsp;<span>مجتبی</span>&nbsp; به &nbsp;<span>تینا</span></div>
+  <div class="intro-stars">
+    <span style="color:var(--pink)">✦</span>
+    <span style="color:var(--blue)">✦</span>
+    <span style="color:var(--green)">✦</span>
+  </div>
+  <div class="intro-tap" id="tapBtn">لمس کن</div>
+</div>
+
+<!-- CORNER TAG (shows after reveal) -->
+<div class="corner-tag" id="cornerTag">
+  <span style="color:var(--pink)">✦</span>
+  _ از مجتبی به تینا
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <div class="block">
+
+    <!-- تینا جانم -->
+    <div class="row">
+      <span class="w outline d1">تینا</span>
+      <span class="w solid d2">جانم</span>
+    </div>
+
+    <!-- star divider -->
+    <div class="star-row">
+      <div class="line-h"></div>
+      <span style="color:var(--blue)">✦</span>
+      <span style="color:var(--pink)">✦</span>
+      <span style="color:var(--green)">✦</span>
+      <div class="line-h"></div>
+    </div>
+
+    <!-- برنامه کال -->
+    <div class="row">
+      <span class="sm solid d3">برنامه</span>
+      <span class="sm outline d4">کال</span>
+      <span class="sm solid d5">فردامون</span>
+    </div>
+
+    <!-- چی میشه ؟!! -->
+    <div class="row" style="margin-top:clamp(0.2rem,1vw,0.6rem);">
+      <span class="w outline d6">چی</span>
+      <span class="w solid d7">میشه</span>
+      <span class="punct d8">؟!!</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>از مجتبی به تینا</span>
+    <span class="star" style="color:var(--pink)">✦</span>
+    <span>برنامه کال فردامون چی میشه</span>
+    <span class="star" style="color:var(--blue)">✦</span>
+    <span>از مجتبی به تینا</span>
+    <span class="star" style="color:var(--green)">✦</span>
+    <span>برنامه کال فردامون چی میشه</span>
+    <span class="star" style="color:var(--pink)">✦</span>
+    <!-- duplicate for seamless loop -->
+    <span>از مجتبی به تینا</span>
+    <span class="star" style="color:var(--blue)">✦</span>
+    <span>برنامه کال فردامون چی میشه</span>
+    <span class="star" style="color:var(--green)">✦</span>
+    <span>از مجتبی به تینا</span>
+    <span class="star" style="color:var(--pink)">✦</span>
+    <span>برنامه کال فردامون چی میشه</span>
+    <span class="star" style="color:var(--blue)">✦</span>
+  </div>
+</div>
+
+<script>
+  const intro = document.getElementById('intro');
+  const main  = document.getElementById('main');
+  const tag   = document.getElementById('cornerTag');
+  const btn   = document.getElementById('tapBtn');
+
+  function reveal() {
+    intro.classList.add('hidden');
+    setTimeout(() => {
+      main.classList.add('visible');
+      tag.classList.add('show');
+    }, 400);
+  }
+
+  btn.addEventListener('click', reveal);
+  // Also tap anywhere on intro
+  intro.addEventListener('click', reveal);
+</script>
+</body>
+</html>
